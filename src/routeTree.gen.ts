@@ -10,33 +10,131 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as PetaniRouteImport } from './routes/petani'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminDataRouteImport } from './routes/admin.data'
+import { Route as AdminLaporanRouteImport } from './routes/admin.laporan'
+import { Route as PetaniIndexRouteImport } from './routes/petani.index'
+import { Route as PetaniBudidayaRouteImport } from './routes/petani.budidaya'
+import { Route as PetaniIdentifikasiRouteImport } from './routes/petani.identifikasi'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PetaniRoute = PetaniRouteImport.update({
+  id: '/petani',
+  path: '/petani',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDataRoute = AdminDataRouteImport.update({
+  id: '/data',
+  path: '/data',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLaporanRoute = AdminLaporanRouteImport.update({
+  id: '/laporan',
+  path: '/laporan',
+  getParentRoute: () => AdminRoute,
+} as any)
+const PetaniIndexRoute = PetaniIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PetaniRoute,
+} as any)
+const PetaniBudidayaRoute = PetaniBudidayaRouteImport.update({
+  id: '/budidaya',
+  path: '/budidaya',
+  getParentRoute: () => PetaniRoute,
+} as any)
+const PetaniIdentifikasiRoute = PetaniIdentifikasiRouteImport.update({
+  id: '/identifikasi',
+  path: '/identifikasi',
+  getParentRoute: () => PetaniRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/petani': typeof PetaniRouteWithChildren
+  '/admin/data': typeof AdminDataRoute
+  '/admin/laporan': typeof AdminLaporanRoute
+  '/petani/budidaya': typeof PetaniBudidayaRoute
+  '/petani/identifikasi': typeof PetaniIdentifikasiRoute
+  '/admin/': typeof AdminIndexRoute
+  '/petani/': typeof PetaniIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin/data': typeof AdminDataRoute
+  '/admin/laporan': typeof AdminLaporanRoute
+  '/petani/budidaya': typeof PetaniBudidayaRoute
+  '/petani/identifikasi': typeof PetaniIdentifikasiRoute
+  '/admin': typeof AdminIndexRoute
+  '/petani': typeof PetaniIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/petani': typeof PetaniRouteWithChildren
+  '/admin/data': typeof AdminDataRoute
+  '/admin/laporan': typeof AdminLaporanRoute
+  '/petani/budidaya': typeof PetaniBudidayaRoute
+  '/petani/identifikasi': typeof PetaniIdentifikasiRoute
+  '/admin/': typeof AdminIndexRoute
+  '/petani/': typeof PetaniIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/petani'
+    | '/admin/data'
+    | '/admin/laporan'
+    | '/petani/budidaya'
+    | '/petani/identifikasi'
+    | '/admin/'
+    | '/petani/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin/data'
+    | '/admin/laporan'
+    | '/petani/budidaya'
+    | '/petani/identifikasi'
+    | '/admin'
+    | '/petani'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/petani'
+    | '/admin/data'
+    | '/admin/laporan'
+    | '/petani/budidaya'
+    | '/petani/identifikasi'
+    | '/admin/'
+    | '/petani/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  PetaniRoute: typeof PetaniRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +146,98 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/petani': {
+      id: '/petani'
+      path: '/petani'
+      fullPath: '/petani'
+      preLoaderRoute: typeof PetaniRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/data': {
+      id: '/admin/data'
+      path: '/data'
+      fullPath: '/admin/data'
+      preLoaderRoute: typeof AdminDataRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/laporan': {
+      id: '/admin/laporan'
+      path: '/laporan'
+      fullPath: '/admin/laporan'
+      preLoaderRoute: typeof AdminLaporanRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/petani/': {
+      id: '/petani/'
+      path: '/'
+      fullPath: '/petani/'
+      preLoaderRoute: typeof PetaniIndexRouteImport
+      parentRoute: typeof PetaniRoute
+    }
+    '/petani/budidaya': {
+      id: '/petani/budidaya'
+      path: '/budidaya'
+      fullPath: '/petani/budidaya'
+      preLoaderRoute: typeof PetaniBudidayaRouteImport
+      parentRoute: typeof PetaniRoute
+    }
+    '/petani/identifikasi': {
+      id: '/petani/identifikasi'
+      path: '/identifikasi'
+      fullPath: '/petani/identifikasi'
+      preLoaderRoute: typeof PetaniIdentifikasiRouteImport
+      parentRoute: typeof PetaniRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminDataRoute: typeof AdminDataRoute
+  AdminLaporanRoute: typeof AdminLaporanRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminDataRoute: AdminDataRoute,
+  AdminLaporanRoute: AdminLaporanRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface PetaniRouteChildren {
+  PetaniBudidayaRoute: typeof PetaniBudidayaRoute
+  PetaniIdentifikasiRoute: typeof PetaniIdentifikasiRoute
+  PetaniIndexRoute: typeof PetaniIndexRoute
+}
+
+const PetaniRouteChildren: PetaniRouteChildren = {
+  PetaniBudidayaRoute: PetaniBudidayaRoute,
+  PetaniIdentifikasiRoute: PetaniIdentifikasiRoute,
+  PetaniIndexRoute: PetaniIndexRoute,
+}
+
+const PetaniRouteWithChildren =
+  PetaniRoute._addFileChildren(PetaniRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  PetaniRoute: PetaniRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

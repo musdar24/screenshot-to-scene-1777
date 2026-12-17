@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- App data lives in the browser via `src/lib/store.ts` (localStorage + `useSyncExternalStore`); pages never touch localStorage directly. Why: one place keeps admin and farmer pages in sync and SSR-safe.
+- Seed/mock data and option lists live in `src/data/`; domain logic (e.g. symptom matching) in plain `src/lib/*.ts` with tests in `src/test/`. Why: easy for students to find and extend.
+- Role areas are layout routes (`admin.tsx`, `petani.tsx`) guarded by `useAkses` from `src/components/akses.ts`. Why: access is client-side demo login, checked in one hook.
+- All UI copy is Indonesian; shared UI primitives are in `src/components/kit.tsx`.
